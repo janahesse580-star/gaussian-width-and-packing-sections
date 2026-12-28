@@ -1,0 +1,3 @@
+Point sets, Gibbs laws, laws with a tied distance: 511 2555 623
+Conflict graphs, clock laws: 1099 2198
+PASS

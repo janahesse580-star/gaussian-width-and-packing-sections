@@ -1,0 +1,4 @@
+3 2 solutions with the first label at zero [0, 0, 0, 0, 0, 8]
+4 2 solutions with the first label at zero [0, 0, 0, 0, 0, 0, 0, 66]
+4 3 solutions with the first label at zero [0, 0, 0, 0, 0, 0, 0, 6]
+Strip bounds checked

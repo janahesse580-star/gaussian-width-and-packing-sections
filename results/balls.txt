@@ -1,0 +1,9 @@
+dimension   1   -log probability at radius 1 divided by m    0.28768207
+dimension   3   -log probability at radius 1 divided by m    0.25256190
+dimension   5   -log probability at radius 1 divided by m    0.23388408
+dimension  11   -log probability at radius 1 divided by m    0.20665418
+dimension  21   -log probability at radius 1 divided by m    0.18806204
+dimension  51   -log probability at radius 1 divided by m    0.16935127
+dimension 101   -log probability at radius 1 divided by m    0.15981138
+dimension 201   -log probability at radius 1 divided by m    0.15349575
+PASS

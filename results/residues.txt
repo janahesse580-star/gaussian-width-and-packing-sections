@@ -1,0 +1,6 @@
+Threshold 1 independence number 15 colors 7
+Threshold 2 independence number 11 colors 9
+Threshold 3 independence number 9 colors 11
+Width 1/10, maximum points 9
+Color integral 9/10 minimum period 11/10
+PASS

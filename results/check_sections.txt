@@ -1,0 +1,5 @@
+rational lower bound x 10^7 rounded down 10023934
+nonuniform witness 29/30
+exact empirical laws 6
+even codimensions 72 smallest log slack 9.99996e-07
+PASS

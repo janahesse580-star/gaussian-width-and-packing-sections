@@ -1,0 +1,3 @@
+Densities, mixture specifications, radii: 28 1218 29232
+Component-scale pairs using the trivial lower bound: 1425
+PASS

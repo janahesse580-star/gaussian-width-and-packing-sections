@@ -1,0 +1,3 @@
+Independent supports, excluded dependent supports: 142 12
+Sorted tests, final weighted bounds: 6804 20412
+PASS
