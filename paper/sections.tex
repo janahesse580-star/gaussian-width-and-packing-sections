@@ -1,0 +1,1533 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Sections, weighted windows and compatible heights in sphere packing},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Sections and compatible heights in sphere packing}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ball}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Kern}{\mathsf K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\voln}{V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Cyl}{\mathcal C}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Gram}{Gram}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY AND PROBABILITY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Sections, weighted windows and compatible heights in sphere packing\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+Which data about a section of a packing constrain the remaining
+coordinates? We first solve an inverse problem for one Mat\'ern
+type II thinning. A prescribed locally finite measure is the
+output intensity of a Poisson input with uniformly bounded mass
+in unit balls exactly when its open unit-ball operator on the
+target $L^2$ space has norm less than one. The input intensity is
+unique in this class. This gives an explicit ball of realizable
+vertical densities on Euclidean cylinders and horizontal tori.
+We next construct configurations satisfying every finite weighted
+variance test of a projected packing and bound the best output of
+that relaxation. Finally, we construct Euclidean point sets with
+small coloring costs at individual distance thresholds for which
+one simultaneous assignment of heights costs a factor of order
+$\sqrt{\log n}$. We specify the density precision of each example.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+A packing in $\R^{n+m}$ can be observed in a cylinder, projected
+onto $\R^n$, or built by assigning heights to prescribed horizontal
+locations. Each operation retains different information about the
+vertical coordinates. This paper gives a positive realization result
+for the first operation and two limits on what can be inferred from
+the others. We take minimum distance one and use natural logarithms.
+
+\subsection{Prescribing a first moment}
+Give each point of a Poisson process an independent uniform mark
+in $[0,1]$. Keep it if its mark is strictly smaller than those of
+all other candidates within distance less than one. Even a rejected
+point can prevent another from being kept. This is one Mat\'ern
+type II thinning. Its output is separated, meaning that any two
+distinct points have distance at least one.
+
+The usual calculation starts with the candidate intensity and
+computes the output intensity. We start with a desired output
+measure $\mu$ and ask for the input. The answer on $\R^D$ and
+on its flat cylindrical quotients is
+\begin{equation}\label{eq:intro}
+ \|T_\mu\|_{L^2(\mu)\to L^2(\mu)}<1,\qquad
+ T_\mu v(x)=\int_{d(x,y)<1}v(y)\,\dd\mu(y),
+\end{equation}
+when the candidate measure is required to have uniformly bounded
+mass in unit balls. Theorem~\ref{th:inverse} gives the equivalence,
+uniqueness and an iteration converging uniformly for the density
+of the input relative to $\mu$. Neither finite total mass nor a
+positive density with respect to volume is needed.
+
+For $N=n+m$, let $V_N$ denote the volume of the Euclidean unit
+ball and use
+\[
+ q=\frac mN,\qquad F(q)=
+ \frac{(1+q)\log(1+q)+(1-q)\log(1-q)}4,\qquad
+ B=2^{-m/2}V_m .
+\]
+Take the horizontal space to be $\R^n$ or its quotient by any full
+rank lattice of shortest vector length at least one.
+Theorem~\ref{th:cylinder} realizes the intensity
+$\dd x\,\varphi(y)\dd y$ for every nonnegative profile satisfying
+\begin{equation}\label{eq:introball}
+ \norm{\varphi}_{r'}\le V_N^{-1}e^{NF(q)}B^{1/r'},
+ \qquad r'=\frac{1+\sqrt{n/(n+2m)}}{1-\sqrt{n/(n+2m)}} .
+\end{equation}
+Here $\dd x$ is ordinary volume, also on a quotient. For each such
+profile one law works for all windows at once. The strict sign of a
+Gamma function correction allows the closed ball of profiles in
+\eqref{eq:introball} even though \eqref{eq:intro} is strict.
+This also bounds from below the best weighted capacity of a cylinder.
+
+\subsection{Losing the vertical coordinates}
+Write $\rho_d$ for the supremal number of centers per unit volume
+in a separated subset of $\R^d$, and
+\[
+ D_d=V_d\rho_d=2^d\Delta_d,\qquad \gamma_d=\frac1d\log D_d ,
+\]
+where $\Delta_d$ is the unrestricted sphere packing density.
+If a packing of $\R^N$ is restricted to a vertical ball and
+projected horizontally, a scaled horizontal list $(x_i)$ must pass
+\[
+ 2\Var_a(x)+\lambda\sum_i a_i^2\ge1
+\]
+for \emph{every} finitely supported probability vector $a$, with
+$\lambda>1$ determined by the radius. Theorem~\ref{th:variance}
+shows that for $n\le N/2$ the resulting optimized upper estimate of
+$\gamma_N$ has lower limit at least $\frac14\log(40/13)$.
+This is larger than both the classical and the more recent
+unconditional benchmarks discussed in Section~\ref{sec:projection}.
+The construction satisfies all weights and all list sizes
+simultaneously. It does not furnish compatible vertical coordinates.
+
+In the other direction suppose a horizontal set is contracted by
+a factor $r>1$ and we seek one more coordinate restoring separation.
+A pair originally at distance $s\le r$ needs vertical distance at
+least $\omega_r(s)=\sqrt{1-s^2/r^2}$. Let $\chi_s$ count the fewest
+colors partitioning the original set into $s$-separated classes.
+A tempting cost for a periodic height assignment is
+\[
+ \int_1^r \chi_s\,(-\omega_r'(s))\,\dd s .
+\]
+For cuts consecutive in a common order there is such an estimate,
+subject to the minimum period one. Allowing each threshold its
+own coloring changes the answer. Theorems~\ref{th:array}
+and~\ref{th:many} give bounded integrals but periods of order
+$\sqrt{\log n}$, and bound the density of completely arbitrary
+height sets as well. The periodic example is near optimal on the
+scale of normalized logarithms. The finite example respects a
+prescribed scalar density budget at all thresholds. These two
+statements have different quantifiers.
+
+\subsection{Related work}
+For directly relevant forward retention laws see
+Teichmann, Ballani and van den Boogaart \cite[Theorem~12]{tbv}
+and Andersen and Hahn \cite[Theorem~4, (4.5) and (4.7)]{AH}.
+Finite systems in our inverse problem also fall under the standard
+interference mapping criterion of Cavalcante, Liao and Sta\'nczak
+\cite[Proposition~4]{CLS}. We explain the reduction and the additional
+uniformity on unbounded spaces in Section~\ref{sec:inverse}.
+The prescribed first moment problem for general hard-core point
+processes appears in classical density functional theory, for
+example Jex, Lewin and Madsen \cite[Section~2.4]{JLM}. The
+law obtained here has independence beyond distance two. This
+differs from Shearer's distance-one dependence with distance-one
+exclusion \cite[Theorem~2.2]{HT}.
+
+Zhang and Vatedka \cite{ZV1,ZV2} use multiple packing and
+average-radius conditions. Our treatment of projections uses
+related random sampling and deletion, with prefix determinants
+and empirical probabilities to handle every unequal weight.
+For one height per label the circular coloring criterion we recall
+is due to Mohar \cite[Theorem~5.3]{Mohar}. The examples use
+two-level and multilevel distance matrices and count what can
+occur in a short half-open height interval without assuming
+periodicity. A related problem about a mass, a diagonal term
+and a tail for nonnegative projection kernels is studied in
+\cite{Projection}. Here we test the capacity of weighted windows,
+a variance relaxation and simultaneous feasibility of heights.
+
+\section{Inverting one local priority thinning}\label{sec:inverse}
+
+Let $E$ be $\R^D$ or a quotient by a lattice in some of the
+coordinates, with the Euclidean quotient distance. Write $B(x,a)$
+for an \emph{open} ball. A nonnegative locally finite Borel measure
+$\nu$ has uniformly bounded local mass if
+\[
+ M_\nu=\sup_{x\in E}\nu(B(x,1))<\infty .
+\]
+It may have atoms. The Poisson process with measure $\nu$ is
+understood as a counting measure, so several candidates at one
+point receive separate marks. Write $\mathcal M(\nu)$ for the
+intensity measure of the retained points under the rule of the
+introduction. Only candidates whose marks are smallest in their
+own neighborhoods survive.
+
+For locally finite $\mu$, define $T=T_\mu$ by \eqref{eq:intro} on
+bounded functions of bounded support, a dense subspace of
+$L^2(\mu)$. Its kernel is symmetric and nonnegative. We do not
+assume positive semidefiniteness. Put $a=\|T\|_{2\to2}$, interpreted
+as infinity if there is no bounded extension, and as zero when
+$\mu=0$.
+
+\begin{theorem}[Inverse intensity]\label{th:inverse}
+A locally finite $\mu$ is $\mathcal M(\nu)$ for a measure $\nu$
+of uniformly bounded local mass if and only if $a<1$. Such a
+measure $\nu$ is unique in this class. Write
+\begin{equation}\label{eq:b}
+ b(z)=\frac{z}{1-e^{-z}}\quad(z>0),\qquad b(0)=1,\qquad
+ v_0=0,\qquad v_{j+1}=b(Tv_j).
+\end{equation}
+When $a<1$, $\nu=v\mu$, where the displayed iterates increase
+uniformly to a bounded function $v$. For every integer $j\ge1$,
+\begin{equation}\label{eq:finiteprop}
+ 0\le v_{j+1}(x)-v_j(x)\le T^j1(x)
+ \le \sqrt{\mu(B(x,1))\mu(B(x,j))}\,a^{j-1}.
+\end{equation}
+Take $a^0=1$. Restrictions of the output process to Borel sets at
+mutual distance at least two are independent.
+\end{theorem}
+
+\begin{proof}
+We first calculate the forward intensity. Write $z(x)=\nu(B(x,1))$.
+For a bounded test region $A$, take a bounded Borel set containing
+its open unit neighborhood, of $\nu$-mass $M$. If $M>0$ condition
+on a Poisson number $l$ of candidates there. Their locations are
+independent with the normalized restricted law and their marks
+are independent uniforms. For the first candidate at $x\in A$
+with mark $s$, each of the $l-1$ others prevents its retention with
+probability $sz(x)/M$. Multiply the survival probability by $l$
+and integrate in $x,s$. Summing the Poisson series gives
+\begin{equation}\label{eq:forward}
+ \mathcal M(\nu)(\dd x)=\nu(\dd x)\int_0^1 e^{-s z(x)}\,\dd s
+                         =\nu(\dd x)/b(z(x)).
+\end{equation}
+This includes repeated locations and is trivial on a region with
+$M=0$. The construction only reads the marked Poisson process on
+the open unit neighborhood of the observation set. Disjoint such
+neighborhoods give independent restrictions, also for unbounded
+sets by exhaustion.
+
+If $\mu=\mathcal M(\nu)$ and $M_\nu<\infty$, then
+$v=b(z)$ lies between one and $1+M_\nu$, $\nu=v\mu$, and
+\[
+ Tv=z=(1-e^{-z})v\le(1-e^{-M_\nu})v .
+\]
+For a bounded $u$ of bounded support, integrate
+\[
+ 2|u(x)u(y)|\le |u(x)|^2v(y)/v(x)+|u(y)|^2v(x)/v(y)
+\]
+against the conflict kernel and $\mu\otimes\mu$.
+This bounds the absolute quadratic form by
+$(1-e^{-M_\nu})\norm u_2^2$. Symmetry and polarization, or the
+Schur test, give $a\le1-e^{-M_\nu}<1$.
+
+Conversely suppose $a<1$. Each ball of radius $1/3$ has mass at
+most $a$, by testing its indicator in the quadratic form since the
+kernel is identically one on its square. Every ball of radius $j$
+is the image of a Euclidean ball of that radius, and hence is
+covered by at most $C_D(1+j)^D$ such small balls. In particular
+\begin{equation}\label{eq:poly}
+ \sup_x\mu(B(x,j))\le C_D a(1+j)^D .
+\end{equation}
+All integrals defining $T$ on bounded Borel functions are now
+finite. The constant one need not belong to $L^2(\mu)$.
+Nevertheless in $T^j1(x)$ we can replace it by the indicator of
+$B(x,j)$, since any chain of $j$ conflicts travels strictly less
+than $j$. Apply Cauchy--Schwarz at the first step and the $L^2$
+operator bound to the remaining $j-1$ steps. This proves the last
+inequality of \eqref{eq:finiteprop}.
+
+For $z>0$,
+\[
+ 0\le b'(z)=\frac{1-e^{-z}-ze^{-z}}{(1-e^{-z})^2}\le1
+\]
+by $1+z\le e^z$ and $1-e^{-z}\le z$. By continuity $b$ is increasing
+and $1$-Lipschitz on $[0,\infty)$. Start with $v_1-v_0=1$ and
+iterate these two properties to get the first inequalities of
+\eqref{eq:finiteprop}. The right side is uniformly summable in $j$
+by \eqref{eq:poly}. Thus $v_j$ converge uniformly to a bounded
+solution $v=b(Tv)$. The measure $v\mu$ has uniformly bounded local
+mass and \eqref{eq:forward} gives its output $\mu$.
+
+For any two bounded solutions, the absolute difference is at most
+$T^j1$ times the supremum of their difference in absolute value.
+Let $j\to\infty$. This argument also gives uniqueness up to
+$\mu$-null sets for bounded almost-everywhere solutions. The
+forward formula gives such a bounded solution for every admissible
+candidate measure.
+\end{proof}
+
+\subsection{Comparison with finite systems}
+On finitely many atoms of positive mass, the map $v\mapsto b(Tv)$
+is a continuous standard interference mapping. It is positive,
+monotone, and $b(cz)<c b(z)$ for $c>1$, also at zero.
+Its asymptotic mapping is $T$, since $b(cz)/c\to z$.
+Thus the finite fixed point criterion follows also from
+\cite[Proposition~4 and Fact~1]{CLS}. The matrix of $T$ is symmetric
+in the target weighted space, so its spectral radius equals its
+norm there. In Theorem~\ref{th:inverse} the support can be unbounded
+and the iteration is controlled in the uniform norm using local
+$L^2$ tests, including when the target has infinite mass.
+
+\begin{example}[Three intervals]\label{ex:three}
+On the line take intervals of radius $1/20$ centered at $0,3/4,3/2$,
+with uniform mass $d$ in each. The kernel is constant on each
+pair of intervals. It kills the functions of integral zero on each
+interval. On the constants on the three intervals its matrix is
+\[
+ T=d\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix},
+ \qquad a=d(1+\sqrt2).
+\]
+At $d=2/5$ the middle row has sum $6/5$, yet $a<1$.
+In fact $w=(25,35,25)^\top$ satisfies $Tw=w-\mathbf1$.
+The inverse has density relative to the target within
+$10^{-16} w$ componentwise of
+\[
+ (3.10569207408562378,\ 4.24881589718702900,\
+                            3.10569207408562378)^\top .
+\]
+To check this, subtract and add $10^{-16}w$ to form $l,u$.
+Then $l\le b(Tl)$ and $u\ge b(Tu)$ by the rational bounds
+\[
+ \sum_{i=0}^{60}z^i/i!\ \le e^z\le
+ \sum_{i=0}^{60}z^i/i!+\frac{z^{61}}{61!(1-z/62)}
+ \qquad(0\le z<5).
+\]
+The component comparisons are given in
+\texttt{code/inverse.py}. Iterating between these barriers
+and using uniqueness yields the enclosure.
+
+At $d=9/20$ the norm exceeds one. This intensity is still realizable
+by a separated random set. With probabilities $9/20,9/20,1/10$
+choose the two outer intervals, the middle interval alone, or no
+interval. Sample one uniform location independently in each chosen
+interval. Thus the inverse criterion is specific to the stated
+thinning rule.
+\end{example}
+
+\begin{example}[Loss of a uniform gap]
+The atomic measure $\nu=\sum_{j\ge1}j\delta_{3j}$ is locally finite
+on the line but $M_\nu=\infty$. Its output is
+$\sum_{j\ge1}(1-e^{-j})\delta_{3j}$. The corresponding norm is one,
+as seen on the diagonal. Strict necessity fails without the uniform
+bound on the input.
+\end{example}
+
+\section{A ball of realizable profiles}\label{sec:cyl}
+
+Let $n,m\ge1$, $N=n+m$, $q=m/N$, $w=n/N$, and retain $B,F$
+from the introduction. Take $\HH=\R^n$ or $\R^n/\Lambda$ for a
+full rank lattice $\Lambda$ of shortest vector at least one.
+In the latter case a separated realization on the quotient
+lifts to a separated periodic set, since even copies of a single
+point are at distance at least one. We use ordinary Lebesgue
+or quotient volume $\dd x$ on $\HH$.
+Put
+\begin{equation}\label{eq:powers}
+ t=\sqrt{\frac{1-q}{1+q}},\qquad
+ p=1+t,\qquad r=\frac{1+t}{2t},\qquad
+ \kappa=1-\frac1r=\frac{1-t}{1+t}.
+\end{equation}
+Use $s'=s/(s-1)$ for conjugate exponents and
+$A_s=(s^{1/s}/(s')^{1/s'})^{1/2}$.
+Thus $p'=2r$ and $2/p+1/r=2$.
+Write $V_a=\pi^{a/2}/\Gamma(1+a/2)$ also for positive real $a$.
+
+\begin{theorem}[Prescribed vertical density]\label{th:cylinder}
+For any nonnegative measurable function $\varphi$ on $\R^m$ with
+\begin{equation}\label{eq:real}
+ \|\varphi\|_{r'}\le c_{n,m}:=V_N^{-1}e^{NF(q)} B^\kappa ,
+\end{equation}
+there is a horizontally stationary separated point process on
+$\HH\times\R^m$ of intensity $\dd x\,\varphi(y)\dd y$, obtained by
+the procedure of Theorem~\ref{th:inverse}. It has independent
+restrictions to regions at distance at least two in this space.
+On a quotient this last statement refers to quotient distance before
+periodic repetition.
+\end{theorem}
+
+\begin{proof}
+The target $\mu$ in the theorem is locally finite by H\"older's
+inequality. For compactly supported bounded $u$ set
+\[
+ g(y)=\varphi(y)\norm{u(\cdot,y)}_{L^2(\dd x)},\qquad
+ f(y)=V_n(1-\norm y^2)_+^{n/2}.
+\]
+For two vertical coordinates $y,y'$, the volume of horizontal
+differences causing conflict is at most $f(y-y')$. Indeed it is
+the volume of the image of a Euclidean ball in the quotient.
+That image cannot have larger volume, even when it wraps around
+the torus. For each such difference, the integral over horizontal
+base points of the product of the two translated sections of $|u|$
+is at most the product of their $L^2$ norms. Consequently
+\begin{align}
+ |\ip{u}{T_\mu u}_{L^2(\mu)}|
+ &\le\int_{\R^m}g(y)(f*g)(y)\,\dd y\notag\\
+ &\le (A_p^2 A_r)^m\|f\|_r\|g\|_p^2
+ \le (A_p^2 A_r)^m\|f\|_r\|\varphi\|_{r'}\|u\|_{L^2(\mu)}^2 .
+                                                        \label{eq:young}
+\end{align}
+The middle inequality is sharp Young convolution
+\cite{Beck,BL}. The last follows by factoring out $\sqrt{\varphi}$
+and using $1/p=1/2+1/(2r')$. Polar integration with the beta
+integral gives
+\begin{equation}\label{eq:fnorm}
+ \|f\|_r=V_n(V_{m+rn}/V_{rn})^{1/r}.
+\end{equation}
+By Lemma~\ref{lem:gamma} below, the multiplier of
+$\|u\|_{L^2(\mu)}^2$ in \eqref{eq:young} is strictly below one.
+Theorem~\ref{th:inverse} applies. The iteration commutes with all
+horizontal translations as does the target measure. The resulting
+Poisson input and the local marking rule thus give horizontal
+stationarity.
+\end{proof}
+
+\begin{lemma}[Sign of the finite-dimensional correction]\label{lem:gamma}
+At the exponents in \eqref{eq:powers},
+\begin{equation}\label{eq:strict}
+ (A_p^2 A_r)^m V_n(V_{m+rn}/V_{rn})^{1/r}
+                     B^\kappa/V_N < e^{-NF(q)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define
+\[
+ D(u)=\log\Gamma(1+u/2)-\tfrac u2\log(u/(2e)),\qquad D(0)=0,
+ \qquad d(u)=D(u+m)-D(u).
+\]
+For $u>0$, Euler's product for $\Gamma$, differentiated on compact
+subintervals, gives
+\[
+ D'''(u)=\tfrac18\left((u/2)^{-2}
+                      -2\sum_{j=1}^\infty(j+u/2)^{-3}\right)>0 .
+\]
+Indeed the series is strictly less than the integral of the same
+decreasing function from zero to infinity. Thus
+$d''(u)=D''(u+m)-D''(u)>0$ and $d$ is strictly convex also up to
+the endpoint zero by continuity.
+
+Use $V_u=(2\pi e/u)^{u/2}e^{-D(u)}$. The sum of all corrections in
+the logarithm on the left of \eqref{eq:strict} is exactly
+\[
+ d(n)-r^{-1}d(rn)-\kappa d(0)<0 ,
+\]
+since $n=r^{-1}(rn)+\kappa\cdot0$ and $r>1$.
+For clarity, writing $J(v)=v\log v$, the remaining logarithm divided
+by $N$ is
+\[
+ q\log(A_p^2 A_r)
+   -\frac12\left(J(w)+\kappa[J(q)+q\log2]
+                        +\frac{J(q+rw)-J(rw)}r\right).
+\]
+Substitute
+\[
+ w=\frac{2t^2}{1+t^2},\qquad q=\frac{1-t^2}{1+t^2},\qquad
+ q+rw=\frac{1+t}{1+t^2},\qquad p'=2r,\qquad r'=\frac{1+t}{1-t}.
+\]
+The coefficients of $\log(1-t)$ and $\log(1+t)$ cancel. The
+remaining terms are
+$-t^2\log t/(1+t^2)-(\log2)/2+\log(1+t^2)/2=-F(q)$.
+This proves strictness in every dimension pair.
+\end{proof}
+
+The proof needs the strict inequality for the closed norm ball of
+profiles. For any fixed pair $n,m$, the slightly larger open ball
+$\|\varphi\|_{r'}<[(A_p^2 A_r)^m\|f\|_r]^{-1}$ works by the same
+argument. We do not assert that either radius is optimal.
+
+\section{Consequences for weighted windows}\label{sec:weights}
+
+For a horizontal period lattice as in Section~\ref{sec:cyl}, write
+$P_\Lambda$ for its covolume. For a finite-valued nonnegative
+Borel function $h$ on $\R^m$ let
+\[
+ \Cyl_\Lambda(h)=\sup P_\Lambda^{-1}\sum_i h(y_i),
+\]
+over finite separated configurations on
+$(\R^n/\Lambda)\times\R^m$. Include the empty configuration. This
+is a pointwise supremum, so changing $h$ on a null set can affect
+it. The next bound uses only the Lebesgue norm.
+
+\begin{corollary}\label{cor:windows}
+For every admissible lattice,
+\begin{equation}\label{eq:window}
+ V_N\Cyl_\Lambda(h)\ge e^{NF(q)}B^\kappa\|h\|_r.
+\end{equation}
+In particular the left side can be infinite. If $K$ is compact with
+positive volume, the constant profile on $K$ of value
+\begin{equation}\label{eq:common}
+ \lambda_K=V_N^{-1}e^{NF(q)}(B/|K|)^\kappa
+\end{equation}
+and zero outside is realized in expectation by a single law for
+all Borel windows. For any finite family of bounded Borel functions
+on $K$ and any prescribed accuracy, one deterministic separated set
+of sufficiently large horizontal period approximates all these
+integrals per unit horizontal volume.
+\end{corollary}
+
+\begin{proof}
+Take a profile in \eqref{eq:real} with compact support. In one
+quotient there are almost surely only finitely many output points
+and no points outside this support in the vertical coordinates.
+Its expected weighted sum divided by $P_\Lambda$ is $\int h\varphi$.
+For $h_j=\min(h,j)\ind_{\{\norm y\le j\}}$ with nonzero norm take
+\[
+ \varphi=c_{n,m}h_j^{r-1}/\norm{h_j}_r^{r-1}.
+\]
+Its $L^{r'}$ norm is $c_{n,m}$ and $\int h\varphi\ge
+c_{n,m}\norm{h_j}_r$. Monotone convergence proves
+\eqref{eq:window}, with the zero-norm case immediate.
+Equation~\eqref{eq:common} uses
+$\|\lambda_K\ind_K\|_{r'}=c_{n,m}$.
+
+For the deterministic approximation use the process in the full
+Euclidean space, with that same profile. In a half-open unit
+horizontal cube times $K$ the number of points is deterministically
+bounded by separation and boundedness. For each test, the variance
+of the sum in $[0,L)^n\times K$, with $L$ a positive integer, is
+$O(L^n)$ at fixed dimensions, support and test. Indeed each unit
+cube has only a bounded number of other cubes at distance below two,
+and all other covariance terms vanish. The mean divided by $L^n$
+is exactly the desired integral against $\lambda_K\dd y$ on $K$.
+Chebyshev's inequality and a union bound give one realization
+approximating the finite family. Repeat the restricted configuration
+with period $L+1$ horizontally. All new pairs respect separation
+and the additional factor $(L/(L+1))^n$ tends to one.
+\end{proof}
+
+For example, let $K$ be a union of $J$ compact windows of individual
+volumes at most $B$, with $|K|>0$. The common intensity satisfies
+\[
+ N^{-1}\log(V_N\lambda_K)\ge F(q)-\kappa(\log J)/N .
+\]
+For $J$ subexponential in $N$ the cost of using a single intensity
+on the union is thus $o(1)$ on this scale. Deterministic approximation
+is taken for each fixed family before varying dimensions. A single
+finite configuration cannot reproduce a diffuse measure on all
+Borel tests.
+
+\subsection{An upper-bound procedure}
+If $0<\int h<\infty$, put $a=h/\int h$ and
+$H_r(a)=(1-r)^{-1}\log\int a^r$, allowing $-\infty$.
+Using just cubic periods define
+\[
+ U(h)=\frac1N\log\frac{V_N\sup_{L>2}\Cyl_{L\Z^n}(h)}{\int h}.
+\]
+Then
+\begin{equation}\label{eq:procedure}
+ \gamma_N\le U(h),\qquad
+ U(h)\ge F(q)+\frac{\kappa}{N}(\log B-H_r(a)).
+\end{equation}
+The second inequality follows from \eqref{eq:window}. In particular
+$U(h)\ge F(q)$ if $a$ is supported on a set of volume at most $B$,
+by H\"older's inequality. The same holds if its differential Shannon
+entropy is defined and at most $\log B$, by Jensen applied to
+$\exp((r-1)\log a)$ under the law of density $a$.
+
+For the first inequality we recall the density convention. Use
+upper counts per volume in growing balls. If $M_d(S)$ is the
+maximum separated count in a half-open cube of side $S$, then
+\[
+ M_d(S)/(S+1)^d\le\rho_d\le M_d(S)/S^d .
+\]
+The lower inequality follows by repetition with unit gaps.
+For the upper one, tile with these cubes and count all cubes meeting
+a growing ball. Expanding the radius by $\sqrt d S$ covers their
+union. Thus periodic sets approach $\rho_d$. Also
+$0\le\gamma_d\le\log2$ by a maximal separated set on a large
+torus, which covers by unit balls, and by disjoint half-radius balls.
+
+Translate a periodic packing uniformly in a fundamental cell,
+restrict the horizontal coordinates to a cube of side $S$ and use
+the weight $h_j$ vertically. The expected sum is the intensity
+times $S^n\int h_j$ by translation averaging. Retain the points
+within the compact vertical cutoff and repeat horizontally with
+period $S+1$. Send $S$ to infinity first, then $j$ to infinity and
+the intensity to $\rho_N$. This proves \eqref{eq:procedure}.
+The second bound in \eqref{eq:procedure} is a restriction on the
+output of this procedure. It gives no lower bound of the same form
+on $\gamma_N$.
+
+\section{All weights in one projected window}\label{sec:projection}
+
+This time discard the vertical coordinates after restricting them
+to a ball. The constraint left on the horizontal coordinates can
+be tested with an arbitrary finite probability vector, including
+vectors far from uniform.
+
+For a list $X=(x_i)$ in $\R^n$ and finitely supported probabilities
+$a=(a_i)$ on its labels, let
+\begin{align}
+ \Var_a(X)&=\sum_i a_i\norm{x_i}^2-\left\|\sum_i a_i x_i\right\|^2,
+ \notag\\
+ Q_\lambda(a;X)&=2\Var_a(X)+\lambda\sum_i a_i^2
+      =\sum_{i,j}a_i a_j\norm{x_i-x_j}^2+\lambda\sum_i a_i^2.
+                                                        \label{eq:variance}
+\end{align}
+Say the list is admissible at $\lambda\ge1$ if $Q_\lambda(a;X)\ge1$
+for every such $a$. At $\lambda=1$ this is precisely separation,
+by two-point tests and the pair formula. Repeated positions are
+allowed for larger $\lambda$, with multiplicity at most
+$\lfloor\lambda\rfloor$. Define $B_n(\lambda)$ by
+\[
+ e^{nB_n(\lambda)}
+   =V_n\limsup_{S\to\infty}\frac{\text{maximum admissible count in }
+                                    [0,S)^n}{S^n}.
+\]
+This is finite. A ball of diameter $1/2$ containing $k$ labels
+gives $Q_\lambda\le1/4+\lambda/k$ by equal weights, and fixed
+cubes can be covered by finitely many such balls.
+Also $B_n$ is nondecreasing and $B_n(\lambda)\ge\gamma_n\ge0$.
+
+\begin{example}\label{ex:weights}
+At $\lambda=5/3$ take the three points $-1/\sqrt3,0,1/\sqrt3$ on
+the line. Singletons have value $5/3$, pairs with equal weights
+have minimum value one, and the uniform triple has value one.
+But the weights $(3,4,3)/10$ give $29/30$. Even testing all
+uniform sublists leaves a gap.
+\end{example}
+
+For the projection write $N=n+m$, $w=n/N$, $q=1-w$ and put
+\[
+ \cD(w\|u)=w\log(w/u)+q\log(q/(1-u)),\qquad
+ U_{n,w}(\lambda)=wB_n(\lambda)+\frac q2\log2+
+                              \frac12\cD(w\|1/\lambda).
+\]
+For every $\lambda>1$ we have
+\begin{equation}\label{eq:u}
+ \gamma_N\le U_{n,w}(\lambda)+O(\log(2N)/N)
+\end{equation}
+with an absolute constant. In fact restrict the last $m$ coordinates
+of a separated set to a ball of radius $b$ with
+$2b^2=1-1/\lambda$. For any probability vector on the retained
+labels, $2\Var_a(X,Y)\ge1-\sum_i a_i^2$ while
+$\Var_a(Y)\le b^2$. Thus the projected list $\sqrt{\lambda}X$
+is admissible. Translate a periodic packing uniformly and count in
+a horizontal cube of side $S$ times this ball. The mean is its
+intensity times $S^n V_m b^m$. Compare with the maximum admissible
+count in the rescaled cube and send $S\to\infty$, then approach
+the optimal intensity. This gives
+\[
+ e^{N\gamma_N}\le e^{nB_n(\lambda)}
+                 \frac{V_N\lambda^{n/2}}{V_n V_m b^m}.
+\]
+Stirling's formula on the three volumes gives \eqref{eq:u}.
+The dependence on $\lambda$ is exact.
+
+\begin{theorem}[Cost of the weighted variance relaxation]\label{th:variance}
+For any sequence $N\to\infty$ and $1\le n\le N/2$,
+\begin{equation}\label{eq:varlimit}
+ \liminf\inf_{\lambda>1}U_{n,n/N}(\lambda)
+               \ge\frac14\log(40/13)=0.280982524\ldots .
+\end{equation}
+\end{theorem}
+
+Thus using only this capacity after taking the section cannot
+improve the classical packing rate bound in this range of dimensions.
+In the present normalization the classical Kabatiansky--Levenshtein
+bound gives about $0.278$ \cite{CZ}, and
+$\log(2\sqrt{e/(2\pi)})=0.274208647\ldots$ is already larger than
+the upper rate in \cite[Theorem~1]{Zub}.
+Theorem~\ref{th:variance} is a lower bound on the expression used
+as an upper bound. Lifting its admissible configurations to actual
+packings would require additional information.
+
+For comparison, the Chebyshev radius squared in
+\cite[Theorem~7]{ZV2} uses a maximum of variances over weights.
+The average squared radius uses uniform weights
+\cite[Theorem~12]{ZV1}. Our condition takes a minimum of a penalized
+variance over all weights. We next explain how fixed-size
+determinant tests suffice for that minimum, even though the
+support size of the test is unrestricted.
+
+\section{Local determinants and unrestricted lists}\label{sec:det}
+
+Fix $c>0$ and an integer $h\ge2$. Impose the following condition
+for each $2\le k\le h$. Every $k$ distinct labels of diameter at
+most two must satisfy
+\begin{equation}\label{eq:local}
+ \det\Gram(x_2-x_1,\ldots,x_k-x_1)\ge c^{k-1}.
+\end{equation}
+The determinant is independent of the ordering, since a change of
+base vertex acts on the columns by a matrix of determinant $\pm1$.
+
+\begin{lemma}[Deletion]\label{lem:delete}
+For any fixed $\eta>0$ and all sufficiently large $n$, periodic lists
+satisfying \eqref{eq:local} can have normalized log intensity at least
+$-\tfrac12\log c-\eta$. The dimension threshold can be taken uniform
+for $c$ in a compact subinterval of $(0,\infty)$ with $h$ fixed.
+\end{lemma}
+\begin{proof}
+We use random sampling, deletion and tiling as in average-radius
+packing constructions \cite[Theorem~8 and Lemmas~9--10]{ZV2}.
+The bad events here concern volumes of simplexes.
+Fix the first label and put $l=k-1$. The volume of the choices of
+the other $l$ displacement vectors producing a violation within
+diameter two is bounded above by
+\begin{equation}\label{eq:bad}
+ V_n^l\exp\{nl(\log c)/2+O_{h,c}(\log(2n))\}.
+\end{equation}
+Indeed resolve each successive column $j=1,\ldots,l$ into the span
+of its $j-1$ predecessors and the perpendicular space. Rank failures
+have measure zero for $n\ge h$. The first coordinates range in a
+box of side four. For the perpendicular length $d_j$ the radial
+volume element is
+$(n-j+1)V_{n-j+1}d_j^{n-j}\,\dd d_j$, with $0\le d_j\le2$.
+These uniform bounds hold conditionally on all preceding columns.
+The Gram determinant equals $\prod_j d_j^2$. On a bad tuple
+\[
+ \prod_j d_j^{n-j}\le c^{l(n-l)/2}\prod_j d_j^{l-j}.
+\]
+The remaining powers are nonnegative and their integrals over
+$[0,2]$ are bounded at fixed $h$. For each fixed $j$ the ratio
+$V_{n-j+1}/V_n$ is at most polynomial in $n$ by Stirling's formula.
+This proves \eqref{eq:bad} with uniform constants as asserted.
+
+In a cube of side $S$ sample
+$\lfloor S^n e^{n\beta}/V_n\rfloor$ independent uniform points, with
+$\beta=-\tfrac12\log c-\eta/2$. Per initial point the expected
+number of ordered bad tuples is bounded by
+\[
+ \sum_{l=1}^{h-1}\exp\{-nl\eta/2+O_{h,c}(\log(2n))\}.
+\]
+Choose a realization no worse than this average and delete a
+label of each bad tuple. Deletion cannot create new violations.
+For all sufficiently large $n$ the retained fraction tends to one
+as $n$ grows, uniformly for sufficiently large $S$. Repeat with
+period $S+3$ so tuples of diameter at most two stay within a copy.
+At each fixed sufficiently large $n$ we can send $S$ as high as
+needed to absorb the floor and the gaps. The remaining normalized
+log loss is less than $\eta/2$.
+\end{proof}
+
+\begin{lemma}[Sorted probabilities]\label{lem:sorted}
+Assume \eqref{eq:local}. For probabilities supported on at most $h$
+labels of diameter at most two, put $r=\max_i a_i$. Then
+\begin{equation}\label{eq:sorted}
+ Q_\lambda(a;X)\ge(2c)^{1-r}(\lambda r)^r
+                              \ge 2c\,e^{-2c/(\lambda e)} .
+\end{equation}
+Here $r$ refers only to a probability, independently of the exponents
+in Section~\ref{sec:cyl}.
+\end{lemma}
+
+\begin{proof}
+Order the positive probabilities as $r=a_1\ge\cdots\ge a_k$.
+The first inequality is equality for $k=1$. Otherwise let
+$s_i=\sum_{j\le i}a_j$, $u=\sum a_i^2$, and let $d_i$ be the distance
+from $x_i$ to the affine span of the preceding points. For every
+prefix of length $j\ge2$,
+$\prod_{i=2}^j d_i^2\ge c^{j-1}$ by \eqref{eq:local}.
+In particular all $d_i>0$. Summation by parts with nonincreasing
+weights gives
+\[
+ \sum_{i=2}^k a_i\log d_i^2\ge(1-r)\log c.
+\]
+Indeed each prefix sum of $\log(d_i^2/c)$ is multiplied by
+$a_j-a_{j+1}\ge0$, with $a_{k+1}=0$.
+Let $z_i=s_i^{-1}\sum_{j\le i}a_jx_j$. Updating the centroid one
+point at a time and applying weighted arithmetic-geometric means
+gives
+\begin{align*}
+ \Var_a(X)&=\sum_{i=2}^k a_i\frac{s_{i-1}}{s_i}
+                         \norm{x_i-z_{i-1}}^2\\
+ &\ge (1-r)c\exp\left\{-\frac1{1-r}
+                    \sum_{i=2}^k a_i\log(s_i/s_{i-1})\right\}.
+\end{align*}
+The identity follows by expanding the squared distances about the
+new centroid. The inequality uses $\norm{x_i-z_{i-1}}\ge d_i$.
+
+On $(s_{i-1},s_i]$ for $i\ge2$ define $a(t)=a_i$.
+Then $0\le a(t)\le r$, $\int_r^1a(t)\,\dd t=u-r^2$ and
+$r^2\le u\le r$. Moving this mass as far left as possible gives
+\[
+ \sum_{i=2}^k a_i\log(s_i/s_{i-1})
+ =\int_r^1\frac{a(t)}t\,\dd t
+ \le r\int_r^{u/r}\frac{\dd t}t=r\log(u/r^2).
+\]
+To verify the sign, integrate
+$(a(t)-r\ind_{\{t\le u/r\}})(1/t-r/u)$, which is nonpositive on
+both sides of $u/r$ and has a zero contribution from the constant
+part of the second factor. Therefore
+\[
+ Q_\lambda(a;X)\ge (1-r)2c(r^2/u)^{r/(1-r)}+\lambda u
+                   \ge(2c)^{1-r}(\lambda r)^r .
+\]
+The last step uses the two weights $1-r,r$ with second entry
+$\lambda u/r$. Finally $r\log(\lambda r/(2c))\ge-2c/(\lambda e)$
+for all $r>0$, including the singleton case.
+\end{proof}
+
+\begin{proposition}\label{prop:emp}
+Suppose $\lambda\ge1$, $2c\,e^{-2c/(\lambda e)}\ge1+\eps$ and
+$h>(\lambda-1)/\eps$ for $\eps>0$. Then \eqref{eq:local} implies
+admissibility at $\lambda$ for \emph{all} finite probability laws.
+Consequently
+\begin{equation}\label{eq:B}
+ B_n(\lambda)\ge-\tfrac12\log c-o(1)
+\end{equation}
+uniformly whenever the parameters meet these conditions with
+$c$ in a fixed compact subinterval of $(0,\infty)$ and $h$ fixed.
+\end{proposition}
+\begin{proof}
+Suppose a finite probability law violates the condition. Minimize
+$Q_\lambda$ over the simplex on that finite list, discard the zero
+coordinates of a minimizer $a$, and put $z=\sum_i a_i x_i$.
+In the quadratic form \eqref{eq:variance} the matrix is the squared
+distance matrix plus $\lambda I$. Moving mass in both directions
+between any two positive coordinates gives equal entries of its
+product with $a$ on the support. Their common value is the quadratic
+form itself, so for each positive coordinate
+\[
+ \Var_a(X)+\norm{x_i-z}^2+\lambda a_i=Q_\lambda(a;X)<1 .
+\]
+Thus the support has diameter strictly less than two.
+
+Make $h$ independent draws from this law and use the empirical
+probabilities $\widehat a$ on the original labels. Combine repeated
+draws at each label. Every realization now meets
+Lemma~\ref{lem:sorted}, giving
+\[
+ 1+\eps\le \E Q_\lambda(\widehat a;X)
+  =(1-1/h)Q_\lambda(a;X)+\lambda/h <1+(\lambda-1)/h .
+\]
+Indeed coincident draw indices contribute $\lambda$, and different
+indices average the original quadratic form even when they happen
+to select the same label. The contradiction proves admissibility.
+Apply Lemma~\ref{lem:delete}, keeping $h$ fixed throughout.
+\end{proof}
+
+\section{Optimizing the window radius}\label{sec:opt}
+
+\begin{proof}[Proof of Theorem~\ref{th:variance}]
+Take
+\[
+ C=13/20,\qquad \eps=1/500,\qquad h=1000.
+\]
+We first prove a bound uniform in $\lambda>1$ as $n\to\infty$.
+For $1<\lambda\le2$ put $c=C\lambda^2/(4(\lambda-1))$.
+When $\lambda<5/4$ this exceeds one, so $B_n(\lambda)\ge0$
+suffices for \eqref{eq:B}. For $5/4\le\lambda\le2$ use
+$x=\lambda/(\lambda-1)\in[2,5]$. The expression to check is
+\begin{equation}\label{eq:range}
+ 2c e^{-2c/(\lambda e)}
+ =\frac{Cx^2}{2(x-1)}e^{-Cx/(2e)}>1+\eps.
+\end{equation}
+For $\lambda\ge2$ use $B_n(\lambda)\ge B_n(2)$ and at $\lambda=2$
+use the improved choice $c=16/25$, which gives
+$(32/25)\exp(-16/(25e))>1+\eps$. Thus the sampling step needs
+only $\lambda\le2$ and $h=1000$ works uniformly.
+
+For reproducibility here is a rational interval certificate.
+Let $E_7=\sum_{i=0}^7 1/i!$ and $P_7(y)=\sum_{i=0}^7(-y)^i/i!$.
+On $[0,1]$ the latter is a lower bound on $e^{-y}$.
+For each $j=200,\ldots,499$ a lower bound on \eqref{eq:range}
+for $j/100\le x\le(j+1)/100$ is
+\[
+ \frac{C(j/100)^2}{2(j/100-1)}
+               P_7\left(\frac{C(j+1)}{200 E_7}\right).
+\]
+Indeed the rational prefactor increases and $E_7<e$.
+Together with $(32/25)P_7(16/(25E_7))$ the minimum of these
+$301$ rationals is at least $10023934/10^7>1+\eps$.
+The loop in \texttt{code/check\_sections.py} uses only
+fraction arithmetic here. The estimates on the whole intervals
+follow from the indicated monotonicity.
+
+Substitute $-\tfrac12\log c$ for $B_n(\lambda)$ in $U_{n,w}$
+up to a uniform $o(1)$ lower error as justified above.
+The resulting function of $w$ without the error is
+\[
+ \frac12\left[w\log\frac{w\lambda}{c}
+           +(1-w)\log\frac{2(1-w)\lambda}{\lambda-1}\right].
+\]
+It is strictly convex and minimized at
+$w_*=2c/(2c+\lambda-1)$. For $1<\lambda\le2$ with the first
+choice of $c$, $w_*\ge1/2$ since $c\ge C>1/2$.
+At $w\le1/2$ we may thus use its value at $1/2$, equal to
+$\frac14\log(2/C)$. For $\lambda\ge2$ the unrestricted minimum
+with $c=16/25$ is
+\[
+ -\frac12\log\left(\frac{2c+\lambda-1}{2\lambda}\right)
+       \ge-\tfrac12\log(57/100)>\tfrac14\log(40/13).
+\]
+The last strict comparison is $(57/100)^2<C/2$.
+This proves the result for $n\to\infty$. On any subsequence with
+bounded $n$, $w\to0$ and $U_{n,w}\ge(1-w)(\log2)/2$ directly.
+These cases suffice by passing to subsequences.
+\end{proof}
+
+\section{A common order for height assignments}\label{sec:order}
+
+We now start with a finite separated set $S\subset\R^n$, or with
+the labels of a periodic separated packing $P$ in a horizontal
+quotient. In the latter case take a large enough period cell that
+all nonzero period vectors have length at least $r>1$, where $r$
+now denotes a factor of horizontal contraction. Use Euclidean
+distance in the first case and shortest quotient distance in the
+second. After dividing all horizontal coordinates by $r$, two
+different labels at original distance $s$ need a vertical gap
+of at least
+\[
+ \omega_r(s)=\sqrt{(1-s^2/r^2)_+},\qquad b=\omega_r(1).
+\]
+If every label is used once per vertical period $H$, one needs
+$H\ge1$ and the gaps are measured on the circle of circumference
+$H$. The nonzero period assumption takes care of horizontal copies
+of one label.
+
+\subsection{Paths and cycles}
+For a total order on the labels, let $D$ be the largest sum of gap
+weights over a strictly increasing path, allowing a singleton with
+cost zero. Give each label the maximum cost of a path ending there.
+Then the height increase on a forward pair is at least its weight.
+The choice $H=\max(1,D+b)$ leaves at least $b$ for the wrap-around
+gap. For $1\le s\le r$ let $Q(s)$ be the fewest consecutive pieces
+of the order such that each piece is $s$-separated. We have
+\begin{equation}\label{eq:segments}
+ D+b\le\int_1^r Q(s)(-\omega_r'(s))\,\dd s .
+\end{equation}
+Indeed every path edge with distance below $s$ crosses a cut, and
+the increasing path can cross each cut at most once. Integrate the
+bound $Q(s)-1$ on this number, using
+$\int_1^r(-\omega_r'(s))\,\dd s=b$. The cuts at different $s$ need
+not be nested.
+
+For comparison the exact one-height circular problem is covered by
+Mohar \cite[Theorem~5.3 and (10)]{Mohar}. Delete zero-weight edges
+and write both arcs of each remaining edge, with the same weight.
+The minimum admissible period is
+\[
+ \max\left\{1,\ \min_{\text{orders}}\max_C
+          \frac{\sum_{e\in C}\omega_e}{N_-(C)}\right\}.
+\]
+Here $C$ runs over directed cycles including two opposite arcs,
+$N_-(C)$ counts arcs going backward in the order, and the empty
+maximum is zero. To see the formula, order the representatives in
+$[0,H)$. Each arc requires an increase of at least its weight minus
+$H$ if backward, and at least its weight otherwise. Summing on a
+cycle gives the lower bound. Conversely, if these adjusted lengths
+give no positive cycle, the maximum path lengths from a new source
+with zero arcs to every vertex are finite and satisfy the arc
+inequalities. For a forward pair they give a difference between
+$\omega_e$ and $H-\omega_e$, so reduction modulo $H$ works. The
+bounds below apply even when some columns are empty or contain
+arbitrarily many points with no common period.
+
+\subsection{Separate colors}
+Let $\chi(S,s)$ be the minimum number of classes in a partition
+into $s$-separated sets. For periodic $P$ allow periodic colorings
+using arbitrarily enlarged period cells. Put
+\begin{equation}\label{eq:integral}
+ \mathcal I_r(S)=\int_1^r \chi(S,s)(-\omega_r'(s))\,\dd s
+\end{equation}
+and likewise for $P$. For a periodic input with intensity
+$\rho(P)=f\rho_n$, one has
+\[
+ Q(s)\ge\chi(P,s)\ge f s^n
+\]
+since each class has intensity at most $\rho_n/s^n$. A successful
+height assignment of period $H$ with every label once gives
+\begin{equation}\label{eq:link}
+ \frac{D_{n+1}}{D_n}\ge \frac{f r^n V_{n+1}}{H V_n}.
+\end{equation}
+Indeed the new intensity is $\rho(P)r^n/H$.
+This suggests the scaling $r^n=e^{\gamma_n}V_n/(fV_{n+1})$,
+which would give $\gamma_{n+1}\ge\gamma_n-\log H/(n+1)$.
+If such choices for the actual intensities gave
+$\sum_n\log H_n/(n+1)<\infty$, convergence would follow since
+$\gamma_n$ plus the partial sums of these losses would be bounded
+and nondecreasing. No such choices are obtained here.
+
+The question tested below is whether the integral
+\eqref{eq:integral}, sometimes even with the scalar lower bounds
+on the class counts, can replace the cost of a common order or of
+an actual height assignment. Given a finite horizontal set $S$,
+write $R(S,r)$ for the supremum, over all separated sets in
+$(S/r)\times\R$, of
+\[
+ \limsup_{L\to\infty}\sup_{a\in\R}
+ \frac{\#\{\text{points of height in }[a,a+L)\}}{L|S|}.
+\]
+This measures the retained number per column per unit height.
+For example a one-height period $H$ gives $R(S,r)\ge1/H$.
+
+\section{Two levels and an actual periodic input}\label{sec:two}
+
+\begin{theorem}\label{th:array}
+For all sufficiently large $n$ put
+\[
+ r^n=\sqrt n,\quad h^n=\sqrt n/2,\quad
+ b=\omega_r(1),\quad a=\omega_r(h),\qquad
+ M=\lfloor\sqrt n/2\rfloor,\quad k=\lfloor n^{1/4}\rfloor .
+\]
+There is a separated periodic $P_n\subset\R^n$ satisfying
+\begin{align}
+ \frac1n\log(V_n\rho(P_n))&=\gamma_n-o(1),\label{eq:near}\\
+ \chi(P_n,s)&\le s^n+O(n^{1/4})\quad (1\le s\le r),
+             \qquad \mathcal I_r(P_n)=O(1).\label{eq:small}
+\end{align}
+The supremal upper intensity over all separated sets contained in
+$(P_n/r)\times\R$ is exactly
+\begin{equation}\label{eq:loss}
+ \frac{\rho(P_n)r^n}{M b},\qquad
+ \frac1{M b}=\frac{2+o(1)}{\sqrt{\log n}} .
+\end{equation}
+A periodic arrangement with every label once attains it.
+\end{theorem}
+
+\subsection{A rectangular array}
+Use $d=Mk$ labels in $M$ rows of $k$ columns each, with distances
+$r$ within a row, $h$ within a column, and one between labels
+differing in both coordinates. To verify Euclidean realizability
+write $A=r^2-1$, $B_1=h^2-1$ and let $J_i$ be the $i$ by $i$
+all-ones matrix. The squared distance matrix is
+\[
+ \mathcal D=J_M\otimes J_k+A I_M\otimes J_k+B_1 J_M\otimes I_k
+                                  -(1+A+B_1)I_d .
+\]
+On the zero-sum subspace, the first term vanishes and the next
+two act on mutually orthogonal ranges there. Since
+$Ak=O(n^{-3/4}\log n)$ and $B_1 M=O(n^{-1/2}\log n)$, this
+restriction is negative definite for large $n$. If $P$ is the
+orthogonal projection onto that subspace, $-P\mathcal D P/2$
+is a positive semidefinite Gram matrix. Its quadratic form at
+$e_i-e_j$ is $\mathcal D_{ij}$ by the zero diagonal. Thus we may
+realize a set $S$ in $\R^d$, centered at zero and of radius at
+most its diameter $r$.
+
+At $s=1$ one color suffices. Use the $k$ columns for $1<s\le h$
+and the $M$ rows for $h<s\le r$. Since $M\le h^n$, this gives
+the color estimate in \eqref{eq:small}. Also
+\begin{equation}\label{eq:twoI}
+ \mathcal I_r(S)\le kb+Ma=O(1)
+\end{equation}
+because $b\sim\sqrt{\log n/n}$ and $a\sim\sqrt{2\log2/n}$.
+
+In contrast consider any height assignment on the columns above
+$S/r$. Here a vertical column means a single horizontal location,
+as distinct from a column of the rectangular array.
+In a half-open interval of length $b<1$ there is at most one point
+of each label. Every two labels present must agree in their row
+or their array column, since otherwise their required gap is $b$.
+They must therefore all lie in one row or all in one array column.
+Indeed two in one row with different column indices force every
+other label into that row. A row contributes at most $k$, and an
+array column at most $\lceil b/a\rceil$ by its required gap $a$.
+For large $n$, $\lceil b/a\rceil<k$. Thus every such interval
+contains at most $k$ points, and
+\[
+ R(S,r)\le k/(db)=1/(Mb).
+\]
+This is attained by assigning a single height to each row with
+successive gaps $b$ and period $M b>1$. Same-row pairs are already
+separated horizontally. The minimum period with every label used
+once is therefore $Mb$. In particular \eqref{eq:segments} costs
+at least $Mb$ for every common order, in contrast with
+\eqref{eq:twoI}.
+
+\subsection{Extension in the remaining coordinates}
+We record a general version of the embedding step.
+
+\begin{lemma}\label{lem:embed}
+Let $S\subset\R^d$ have diameter at most $r$ and radius at most $r$
+about zero, with $1\le d<n$. Suppose it is separated.
+For $j=n-d$ take a periodic separated $Y\subset\R^j$ with
+$\rho(Y)\ge\rho_j/2$. Then
+\[
+ P_n=(S+4r\Z^d)\times (rY)
+\]
+is separated and $\chi(P_n,s)=\chi(S,s)$ for $1\le s\le r$.
+In addition,
+\begin{equation}\label{eq:actual}
+ \rho(P_n)/\rho_n\le\frac{|S|V_d}{4^d r^n}.
+\end{equation}
+If $d\log n=o(n)$ and $\log r=O(\log n/n)$ then
+\eqref{eq:near} holds. If each height interval of length $b$,
+taken half-open, contains at most $K$ points for every separated
+set on the contracted array, every separated set on
+$(P_n/r)\times\R$ has upper intensity at most
+$\rho(P_n)r^n K/(b|S|)$.
+\end{lemma}
+\begin{proof}
+Distinct arrays have distance at least $r$. Repeat a coloring on
+each one for the upper bound and restrict to an array for the
+reverse inequality. Direct counting gives
+$\rho(P_n)=|S|(4r)^{-d} r^{-j}\rho(Y)$.
+Cartesian products of separated sets are separated, so periodic
+approximation gives $\rho_n\ge\rho_j\rho_d\ge\rho_j/V_d$.
+Using $\rho(Y)\le\rho_j$ gives \eqref{eq:actual}.
+To compare dimensions, restrict a separated periodic packing in
+$\R^n$ to a ball of radius $\sqrt{d/(4n)}$ in the last $d$ coordinates.
+Horizontal projections are separated by at least $\sqrt{j/n}$.
+Averaging translations and taking large horizontal cubes as in
+Section~\ref{sec:projection} gives
+\[
+ D_n\le D_j\,\frac{2^d V_n}{V_j V_d(j/n)^{j/2}(d/n)^{d/2}}.
+\]
+Stirling gives $\gamma_n\le(j/n)\gamma_j+O((d+\log n)/n)$ and
+$\log(V_n/V_j)=O(d\log n)$. The formula for $\rho(P_n)$ now yields
+\eqref{eq:near}, since $|S|\ge1$ and the opposite bound holds
+by definition.
+
+In a cube of side $L$ in $\R^{n+1}$, each intersecting contracted
+array contributes at most $K(L/b+1)$ points. Its reference site
+is within a bounded enlargement of the horizontal cube. These sites
+are periodic with intensity $\rho(P_n)r^n/|S|$. At fixed $n$ the
+result follows in cubes as $L\to\infty$, uniformly in translation.
+Covering larger balls by these cubes, taking the ball limit first,
+gives the same upper bound in balls.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:array}]
+Use $d=Mk=O(n^{3/4})$ and $K=k$ in Lemma~\ref{lem:embed}.
+Repeat the optimal row assignment independently on every array.
+After contraction, distinct arrays remain at least one apart.
+This gives equality in \eqref{eq:loss}.
+\end{proof}
+
+Equation~\eqref{eq:near} controls only $n^{-1}\log(\rho(P_n)/\rho_n)$.
+Indeed the simple coloring at $s=h$ implies
+$\rho(P_n)/\rho_n\le k/h^n$. More strongly, \eqref{eq:actual} and Stirling's formula give
+$\rho(P_n)/\rho_n\le\exp(-\Omega(d\log d))$, smaller than every
+fixed inverse polynomial. The contraction here is prescribed
+independently of the actual intensity.
+
+\section{All thresholds with a prescribed scalar budget}\label{sec:many}
+
+The next example places the contraction at the scale suggested by
+\eqref{eq:link}, with a numerical parameter $f$ used in place of an
+actual relative intensity. This allows a test of the entire
+coloring curve, including lower restrictions on the sizes of the
+separated classes.
+
+For a finite set $S$ let $\alpha_s$ be the largest size of an
+$s$-separated subset. Let $\chi_s^*$ be the minimum sum of
+nonnegative weights on such subsets covering each label with
+total weight at least one. Write $\chi_s=\chi(S,s)$.
+
+\begin{theorem}\label{th:many}
+Fix $A>0$. For each $n$ take
+\begin{equation}\label{eq:budget}
+ n^{-A}\le f\le1,\qquad 0\le g\le\log2,\qquad
+ \tau=e^g V_n/V_{n+1},\qquad r^n=\tau/f,\qquad b=\omega_r(1).
+\end{equation}
+Set $\delta=n^{-1/50}$ and $M=\lfloor n^{9/10}\rfloor$.
+For all sufficiently large $n$ there is a separated set of $M$
+points in $\R^n$ such that simultaneously for every $1\le s\le r$,
+\begin{equation}\label{eq:colors}
+ f s^n\le M/\alpha_s\le\chi_s^*\le\chi_s
+                  \le(1+4\delta) f s^n+O(n^{8/25}).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:twoout}
+ \mathcal I_r(S)\le e^g/2+o(1),\qquad
+ R(S,r)\le\frac1{\tau b}.
+\end{equation}
+The smallest period of a height assignment using each label once
+is $(1+o(1))\tau b$, of order $\sqrt{\log n}$ with constants
+depending only on $A$. The errors are uniform in the allowed $f,g$.
+\end{theorem}
+
+\subsection{Features and Euclidean distances}
+We have $\tau\asymp\sqrt n$ by Stirling, so $r>1$ and
+$b\asymp_A\sqrt{\log n/n}$ for large $n$. Put $U_1=n^{8/25}$ and
+\[
+ L=1+\left\lceil\frac{\log(\tau/U_1)}{\log(1+\delta)}\right\rceil,
+ \qquad U_i=U_1(\tau/U_1)^{(i-1)/(L-1)}\quad(1\le i\le L).
+\]
+Thus $U_L=\tau$ and $L=O(n^{1/50}\log n)$. The common ratio lies
+between $\sqrt{1+\delta}$ and $1+\delta$, since the argument of
+the ceiling exceeds one. Set
+\[
+ s_0=1,\qquad s_i=(U_i/f)^{1/n}\quad (1\le i\le L).
+\]
+In particular $s_L=r$.
+
+Use labels $x=0,1,\ldots,M-1$. We choose $L$ moduli.
+In order of increasing $i$, let $k_i$ be the smallest integer in
+\[
+ [(1+\delta)U_i,(1+2\delta)U_i]
+\]
+satisfying $\gcd(k_i,k_j)<n^{1/20}$ for every $j<i$.
+To see that this deterministic rule succeeds, put
+$W=\delta U_i\ge n^{3/10}$. Each previous integer is $O(\sqrt n)$
+and has $n^{o(1)}$ divisors uniformly. Indeed, for any fixed
+$\eps>0$ and all primes $p\ge 2^{1/\eps}$,
+$a+1\le2^a\le p^{a\eps}$ for nonnegative integers $a$.
+For the finitely many smaller primes the ratio $(a+1)/p^{a\eps}$
+is bounded. Multiplication proves the divisor estimate.
+Every integer forbidden by $k_j$ is divisible by a divisor of
+$k_j$ at least $n^{1/20}$. At most
+\[
+ L n^{o(1)}(1+W n^{-1/20})=o(W)
+\]
+choices are therefore lost, proving existence.
+
+The $i$th feature of $x$ is its residue modulo $k_i$.
+Write $C_{i,a}$ for the labels with feature $i$ equal to $a$.
+Uniformly in the indices we have
+\begin{equation}\label{eq:classes}
+ |C_{i,a}|\le M/U_i,\qquad
+ |C_{i,a}\cap C_{j,c}|\le2n^{1/20}M/U_1^2\quad(i\ne j).
+\end{equation}
+The first follows from $|C_{i,a}|\le1+M/k_i$ and
+$\delta M/\tau\to\infty$. A nonempty intersection is the restriction
+of one class modulo the least common multiple, so its size is at
+most $1+M\gcd(k_i,k_j)/(k_i k_j)$. This proves the second inequality.
+
+The distance of two different labels is
+$s_i$ if $i$ is the largest feature index at which they agree,
+and one if they never agree. Even a pair agreeing everywhere
+has positive distance. These are actual Euclidean distances.
+The squared distance matrix differs from $J_M-I_M$ by a symmetric
+matrix of absolute row sums at most
+$(M-1)(r^2-1)=O_A(M\log n/n)=o(1)$. Hence it is negative definite
+on the zero-sum subspace. The centering argument of
+Section~\ref{sec:two} realizes it in at most $M-1<n$ dimensions.
+
+\subsection{Separated subsets at individual thresholds}
+For $s_{i-1}<s\le s_i$, every pair in an $s$-separated family
+must agree in some feature of index at least $i$. If there is a
+common such feature, the family has size at most
+$M/U_i$ by \eqref{eq:classes} since $U_j\ge U_i$ for $j\ge i$. Otherwise fix a label $x$ in the
+family. For each $j\ge i$ choose a member $y_j$ differing from $x$
+in feature $j$. All members agreeing with $x$ at $j$ must agree
+with $y_j$ in some other feature of index at least $i$. These
+members lie in a union of at most $L$ two-class intersections in
+\eqref{eq:classes}. Taking the union over $j$ covers the family,
+including $x$. Thus its size is at most
+\begin{equation}\label{eq:nonstar}
+ 2L^2 n^{1/20}M/U_1^2=o(M/\tau),
+\end{equation}
+since $\tau L^2 n^{1/20}/U_1^2=O(n^{-1/20}\log^2 n)$.
+This is an elementary nontrivial-intersection argument.
+For other settings of such questions see \cite{FW}.
+
+It follows that $M/\alpha_s\ge U_i\ge f s^n$. Sum the fractional
+cover constraints over all vertices for $M/\alpha_s\le\chi_s^*$.
+The feature $i$ itself gives $k_i$ colors. For $i>1$,
+\[
+ k_i\le(1+2\delta)(1+\delta) U_{i-1}\le(1+4\delta) f s^n
+\]
+for large $n$.
+For $i=1$ use the additive term in \eqref{eq:colors}. At $s=1$
+one class suffices and $f\le1$. This proves the full curve.
+For arbitrary nonnegative weights on the labels at least one class
+in a minimum coloring carries at least $1/\chi_s$ of the total weight.
+
+Integrating, the additive term costs $O(n^{8/25}b)=o(1)$. By
+nonnegativity extend the integral to start at zero before integrating
+by parts. This gives
+\begin{equation}\label{eq:integrate}
+ \int_1^r s^n(-\omega_r'(s))\,\dd s
+ \le n\int_0^r s^{n-1}\sqrt{1-s^2/r^2}\,\dd s
+ =\frac{r^n V_{n+1}}{2V_n}.
+\end{equation}
+The last equality is the volume integral using the last coordinate
+of the unit $(n+1)$-ball over its horizontal projection. Direct
+integration by parts from one would give a positive boundary term
+$b$, covered by $n\int_0^1s^{n-1}\omega_r(s)\,\dd s\ge b$.
+Using \eqref{eq:budget} gives the first bound in \eqref{eq:twoout}.
+
+\subsection{All height choices at once}
+Consider any separated set on the vertical lines over $S/r$.
+In a half-open interval of length $b<1$ no label is repeated, and
+any two labels must share a feature. With no common feature
+\eqref{eq:nonstar} applies. With a common last feature the size
+is at most $M/\tau$. Suppose they have a common feature $j<L$
+and no common last feature. Split the interval further into pieces
+of length at most
+\[
+ a_j=\sqrt{1-(s_j/r)^2}\ge c_0\sqrt{\delta/n}
+\]
+for an absolute constant $c_0>0$. Indeed $U_L/U_j\ge\sqrt{1+\delta}$
+implies $(s_j/r)^2\le\exp(-\log(1+\delta)/n)$.
+Within one half-open piece, two distinct labels need a further
+agreement at an index larger than $j$. Fixing one label there,
+all labels in that piece are covered by at most $L$ intersections
+of the common class at $j$ with higher classes of the fixed label.
+The bound per piece is $2L n^{1/20}M/U_1^2$, including the fixed label.
+There are $O_A(1+\sqrt{\log n/\delta})$ pieces. Their total is
+$o(M/\tau)$ since
+\[
+ \frac{\tau L n^{1/20}}{U_1^2}(1+\sqrt{\log n/\delta})
+             =O(n^{-3/50}(\log n)^{3/2}).
+\]
+Thus every interval of length $b$ as above contains at most $M/\tau$
+points for large $n$. Covering an interval of length $D$ by at most
+$D/b+1$ such intervals gives the second bound in \eqref{eq:twoout}.
+
+Using each label once per period requires $H\ge\tau b$.
+Conversely, give each last-feature class its own height, spaced
+by $b$ with period $k_L b$. Within a class the contracted horizontal
+distances are one. Between classes the height separation suffices,
+and $k_L b>1$ for large $n$. Since $k_L/\tau\to1$, this proves
+Theorem~\ref{th:many}. In particular the simple terminal-scale
+choice $H=\max(1,b\chi_r)$ is asymptotically optimal on these inputs.
+
+\subsection{What the scalar budget does not give}
+One can take $g=\gamma_n$ in \eqref{eq:budget}. This does not
+supply an actual packing of relative intensity $f$. For instance,
+apply Lemma~\ref{lem:embed} with $d=M$, putting the finite
+configuration in the first $M$ coordinates with centroid zero.
+The colors repeat without interaction, the height bound persists
+by the interval estimate, and the resulting input satisfies
+\eqref{eq:near}. Yet \eqref{eq:actual} bounds its relative intensity
+by $\exp(-\Omega(M\log M))$, far below the prescribed $f$.
+The examples exclude an inference from the separate color counts,
+even with the scalar restrictions in \eqref{eq:colors}. They leave
+open what happens with simultaneous high precision in actual
+intensity, or with additional compatibility information.
+
+\section{A finite gap with 99 labels}\label{sec:finite}
+
+Here is a small instance of the residue construction. It has a
+strict gap even after imposing the unavoidable period of one.
+
+\begin{proposition}\label{prop:finite}
+There is a separated set $S$ of $99$ points in $\R^{98}$ with
+$r=30/\sqrt{891}$ for which
+\[
+ \mathcal I_r(S)=9/10,\qquad R(S,r)=10/11.
+\]
+The minimum vertical period using every label once is $11/10$.
+\end{proposition}
+\begin{proof}
+For labels $x=0,\ldots,98$ use the residues of $x$ modulo $7,9,11$.
+Assign a gap integer $g$ to each distinct pair according to the table,
+using the largest modulus at which the residues agree. The original
+squared distance is $(900-g^2)/891$, so the required height gap
+after contraction is $g/30$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Largest agreement & none & $7$ & $9$ & $11$\\
+\midrule
+$g$ & 3 & 2 & 1 & 0\\
+Squared distance & $1$ & $896/891$ & $899/891$ & $900/891$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum absolute row sum of the perturbation of the squared
+distance matrix from $J_{99}-I_{99}$ is at most $98\cdot9/891<1$.
+Centering as before realizes the distances. Each intersection of
+classes at two different moduli has size at most two since the
+moduli are pairwise coprime and $99<2\cdot7\cdot9$.
+
+A family agreeing pairwise somewhere but having no common feature
+has at most eight members. If two members agree in just one feature,
+each member outside that common class must match the pair separately
+in the two remaining features. There are two ways to do so, each
+giving at most two labels. Fixing one outsider, members in the common
+class must agree with this outsider in at least one of the other
+features. Again there are at most four. If every pair agrees in at
+least two features, the three pairwise class intersections through a
+fixed member cover the family, giving at most six.
+
+On the three successive intervals of $s$ between the four distances
+in the table, open at the left and closed at the right, the largest
+$s$-separated subsets have sizes $15,11,9$. In the first interval
+use the preceding eight-point bound and the largest single class.
+In the second, pairwise agreement at $9$ or $11$ forces a common
+one of those two features, by the row-column argument. In the last,
+all agree at $11$. Dividing $99$ by each size and rounding up
+gives $7,9,11$, realized as color counts by the residue partitions.
+Each interval has weight $1/30$ in \eqref{eq:integral}, proving the
+first formula.
+
+In a half-open interval of length $3/30$, present labels agree
+pairwise somewhere. Without a common feature there are at most
+eight, and a common residue at $11$ allows at most nine.
+With a common residue at $7$ or $9$, split into three half-open
+pieces of length $1/30$. Each piece also requires agreement at $11$,
+giving at most two per piece. Thus there are at most nine in all
+cases. This gives $R(S,r)\le9/(99\cdot 3/30)=10/11$.
+Place the eleven residue classes modulo $11$ at successive gaps of
+$3/30$ and repeat with period $11/10$ to attain both remaining claims.
+\end{proof}
+
+An independent enumeration in \texttt{code/residues.py}
+uses a compatibility graph on $99\cdot3$ states. For a height
+interval of length $3/30$, translate its left endpoint to zero,
+multiply by $30$ and round down. Integer lower bounds on gaps
+survive rounding, so the three height states per label suffice to
+check this strip even for real heights. The hand proof above is
+independent of the search.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The programs check finite spectral tests, rational barriers for an inverse intensity, the variance certificates and small examples of height constraints. A separate decimal calculation checks volume corrections in even codimension. The analytical statements hold independently of the decimal and enumeration examples.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AH}
+I. T. Andersen and U. Hahn.
+Mat\'ern thinned Cox processes.
+\emph{Spatial Statistics} \textbf{15} (2016), 1--21.
+\doi{10.1016/j.spasta.2015.10.005}.
+Numbering from the
+\href{https://pure.au.dk/ws/files/90757390/math_csgb_2015_08.pdf}{2015 research report}.
+
+\bibitem{Beck}
+W. Beckner.
+Inequalities in Fourier analysis on $\R^n$.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{72} (1975), 638--641.
+\doi{10.1073/pnas.72.2.638}.
+
+\bibitem{BL}
+H. J. Brascamp and E. H. Lieb.
+Best constants in Young's inequality, its converse, and its
+generalization to more than three functions.
+\emph{Adv. Math.} \textbf{20} (1976), 151--173.
+\doi{10.1016/0001-8708(76)90184-5}.
+
+\bibitem{CLS}
+R. L. G. Cavalcante, Q. Liao and S. Sta\'nczak.
+Connections between spectral properties of asymptotic mappings and solutions
+to wireless network problems.
+\emph{IEEE Trans. Signal Process.} \textbf{67} (2019), 2747--2760.
+\doi{10.1109/TSP.2019.2908147}. \arxiv{1903.09793v3}.
+
+\bibitem{CZ}
+H. Cohn and Y. Zhao.
+Sphere packing bounds via spherical codes.
+\emph{Duke Math. J.} \textbf{163} (2014), 1965--2002.
+\doi{10.1215/00127094-2738857}. \arxiv{1212.5966v2}.
+
+\bibitem{FW}
+P. Frankl and J. Wang.
+A product version of the Hilton--Milner theorem.
+Preprint, \arxiv{2206.07218v2}.
+
+\bibitem{HT}
+C. Hofer-Temmel.
+Shearer's point process, the hard-sphere model, and a continuum
+Lov\'asz local lemma.
+\emph{Adv. Appl. Probab.} \textbf{49} (2017), 1--23.
+\doi{10.1017/apr.2016.76}.
+
+\bibitem{Projection}
+janahesse580.
+Sharp tail costs for nonnegative projection kernels.
+Preprint, v1.0.0 (2026).
+\href{https://github.com/janahesse580-star/nonnegative-projection-kernels/releases/tag/v1.0.0}{GitHub release and complete paper}.
+
+\bibitem{JLM}
+M. Jex, M. Lewin and P. S. Madsen.
+Classical density functional theory: representability and universal bounds.
+\emph{J. Stat. Phys.} \textbf{190} (2023), article 73.
+\doi{10.1007/s10955-023-03086-7}. \arxiv{2210.07785v2}.
+
+\bibitem{Mohar}
+B. Mohar.
+Circular colorings of edge-weighted graphs.
+\emph{J. Graph Theory} \textbf{43} (2003), 107--116.
+\doi{10.1002/jgt.10106}.
+\href{https://www.sfu.ca/~mohar/Reprints/2003/BM03_JGT43_Mohar_CircularColorings.pdf}{Author copy}.
+
+\bibitem{tbv} J. Teichmann, F. Ballani and K. G. van den Boogaart,
+Generalizations of Mat\'ern's hard-core point processes,
+\emph{Spatial Statistics} \textbf{3} (2013), 33--53.
+\doi{10.1016/j.spasta.2013.02.001}. \arxiv{1209.2566}.
+
+\bibitem{ZV1}
+Y. Zhang and S. Vatedka.
+Multiple packing: lower and upper bounds.
+Preprint, \arxiv{2211.04406v2}.
+
+\bibitem{ZV2}
+Y. Zhang and S. Vatedka.
+Multiple packing: lower bounds via infinite constellations.
+Preprint, \arxiv{2211.04407v2}.
+
+\bibitem{Zub}
+N. Zubrilina.
+Beyond Cohn--Elkies.
+Preprint, \arxiv{2612.31342v1}.
+\end{thebibliography}
+
+\end{document}
